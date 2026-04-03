@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  </head>
+  <body>
+    <nav id="navbar">
+      <header>React <br>Getting started</br></header>
+      <ul>
+        <li>
+          <a class="nav-link" href="#Introduction">Introduction</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#Setting_Up_a_React_Project">Setting Up a React Project</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#Understanding_React_Components">Understanding React Components</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#Props_in_React">Props in React</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#State_in_React">State in React</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#React_Hooks">React Hooks</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#Creating_a_Simple_React_App">Creating a Simple React App</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#Conclusion">Conclusion</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#Reference">Reference</a>
+        </li>
+      </ul>
+    </nav>
+    <main id="main-doc">
+      <section class="main-section" id="Introduction">
+        <header>Introduction</header>
+        <article>
+          <p>
+            React.js is a JavaScript library for building user interfaces, particularly single-page applications where you need a fast, interactive user experience. Developed by Facebook, React allows developers to create large web applications that can update and render efficiently in response to data changes.
+          </p>
+          <ul>Key Features of React:
+            <li>
+              Component-Based Architecture: Build encapsulated components that manage their own state, then compose them to make complex UIs.
+            </li>
+            <li>
+              Declarative Views: Design simple views for each state in your application, and React will efficiently update and render the right components when your data changes.
+            </li>
+            <li>
+              Virtual DOM: React creates an in-memory data structure cache, computes the resulting differences, and then updates the browser's displayed DOM efficiently.
+            </li>
+            <li>
+              Unidirectional Data Flow: Data flows in a single direction, making the application more predictable and easier to debug.
+            </li>
+          </ul>
+        </article>
+      </section>
+      <section class="main-section" id="Setting_Up_a_React_Project">
+        <header>Setting Up a React Project</header>
+        <article>
+          <p>To set up a new React project, you can use a tool like Create React App, which sets up a modern web development environment for you.​
+          </p>
+
+          <ul>Using Create React App (CRA):
+            <li>
+              Install Node.js: Ensure you have Node.js installed on your machine.​
+            </li>
+            <li>
+              Create a New Project:
+            ​</li>
+              <div class="code-container">
+                <div class="code-label">bash</div>
+                <pre><code class="language-bash"
+>npx create-react-app my-app
+cd my-app
+npm start</code></pre>
+              </div>
+            <ul>This will start the development server and open your new React app in the browser.</ul>
+          </ul>
+          <ul>Using Vite Project:
+            <li>Alternatively, for a faster development experience, you can set up a Vite project:​</li>
+              <div class="code-container">
+                <div class="code-label">bash</div>
+                <pre><code class="language-bash"
+>npm create vite@latest my-app --template react
+cd my-app
+npm install
+npm run dev</code></pre>
+              </div>             
+            </li>
+          </ul>
+        </article>
+      </section>
+      <section class="main-section" id="Understanding_React_Components">
+        <header>Understanding React Components</header>
+        <article>
+          <p>React applications are built using components, which can be functional or class-based.</p>
+
+          <ul>Functional Component
+            <li>A simple function that returns JSX:​</li>
+              <div class="code-container">
+                <div class="code-label">jsx</div>
+                <pre><code class="language-jsx"
+>function Greeting() &#123;
+    return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+&#125;
+                
+export default Greeting;</code></pre>
+              </div>                
+          </ul>
+          <ul>Class-Based Component
+            <li>Before the introduction of Hooks, class components were commonly used:​</li>
+              <div class="code-container">
+                <div class="code-label">jsx</div>
+                <pre><code class="language-jsx"
+>import React, &#123; Component &#125; from 'react';
+
+class Greeting extends Component &#123;
+    render() &#123;
+        return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+    &#125;
+&#125;
+
+export default Greeting;</code></pre>
+              </div>               
+            </li>
+            <ul>Note: With the introduction of Hooks in React 16.8, functional components have become more prevalent.​</ul>
+            </li>
+          </ul>
+        </article>
+      </section>
+      <section class="main-section" id="Props_in_React">
+        <header>Props in React</header>
+        <article>
+          <p>Props (short for properties) allow data to be passed from one component to another. They are read-only and help make components reusable.​</p>
+              <ul>
+                <div class="code-container">
+<div class="code-label">jsx</div>
+<pre><code class="language-jsx"
+  >function Welcome(props) &#123;
+    return &lt;h1&gt;Hello, &#123;props.name&#125;!&lt;/h1&gt;;
+&#125;
+  
+export default function App() &#123;
+    return &lt;Welcome name="Alice" /&gt;;
+&#125;</code></pre>
+</div>
+              </ul>
+        </article>
+      </section>
+      <section class="main-section" id="State_in_React">
+        <header>State in React</header>
+        <article>
+          <p>State is a built-in object that allows components to create and manage their own data. When the state changes, the component re-renders.​​</p>
+              <ul>
+                <div class="code-container">
+<div class="code-label">jsx</div>
+<pre><code class="language-jsx"
+  >import &#123; useState &#125; from 'react';
+  
+function Counter() &#123;
+    const [count, setCount] = useState(0);
+  
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Count: &#123;count&#125;&lt;/p&gt;
+            &lt;button onClick=&#123;() =&gt; setCount(count + 1)&#125;&gt;Increase&lt;/button&gt;
+        &lt;/div&gt;
+    );
+&#125;
+  
+export default Counter;</code></pre>    
+                </div>              
+              </ul>
+        </article>
+      </section>
+      <section class="main-section" id="React_Hooks">
+        <header>React Hooks</header>
+        <article>
+          <p>Hooks are functions that let you use state and other React features in functional components. They were introduced in React 16.8 to allow stateful logic in functional components.​</p>
+          <ul>Common Hooks:
+            <li><strong>useState</strong>: Allows you to add state to functional components.​</li>
+            <li><strong>useEffect</strong>: Performs side effects in function components, such as data fetching or subscriptions.​</li>
+            <li><strong>useContext</strong>: Accesses the value of a context object.​</li>
+            <p>Example of useEffect:</p>
+              <div class="code-container">
+                <div class="code-label">jsx</div>
+                <pre><code class="language-jsx"
+>import &#123; useState, useEffect &#125; from 'react';
+
+function Timer() &#123;
+    const [seconds, setSeconds] = useState(0);
+
+    useEffect(() => &#123;
+        const interval = setInterval(() => &#123;
+            setSeconds(prevSeconds => prevSeconds + 1);
+        &#125;, 1000);
+
+        return () => clearInterval(interval); // Cleanup function
+    &#125;, []);
+
+    return &lt;p&gt;Timer: &#123;seconds&#125; seconds&lt;/p&gt;;
+&#125;
+
+export default Timer;</code></pre>
+              </div>
+            </ul>
+        </article>
+      </section>
+      <section class="main-section" id="Creating_a_Simple_React_App">
+        <header>Creating a Simple React App</header>
+        <article>
+          <ul id="project-steps">Step 1: Folder Structure</ul>
+              <ul><div class="code-container">
+                <div class="code-label">pgsql</div>
+                <pre><code class="language-pgsql"
+>my-app/
+│── src/
+│   ├── components/
+│   │   ├── <span style="color: blue;">Header</span>.js
+│   │   ├── Counter.js
+│   │   ├── Footer.js
+│   ├── App.js
+│   ├── index.js
+│── <span style="color: red;">public/</span>
+│── package.json
+│── README.md
+</code></pre>
+              </div>
+            </ul>
+          <ul id="project-steps">Step 2: Create Components</ul>
+          <ul>Header Component (Header.js)</ul>
+              <ul><div class="code-container">
+                <div class="code-label">jsx</div>
+                <pre><code class="language-jsx"
+>function Header() &#123;
+    return &lt;h1&gt;My React App&lt;/h1&gt;;
+&#125;
+  
+export default Header;</code></pre>
+              </div>
+            </ul>
+          <ul>Counter Component (Counter.js)</ul>
+              <ul><div class="code-container">
+                <div class="code-label">jsx</div>
+                <pre><code class="language-jsx"
+>import &#123; useState &#125; from 'react';
+
+function Counter() &#123;
+    const [count, setCount] = useState(0);
+
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Count: &#123;count&#125;&lt;/p&gt;
+            &lt;button onClick=&#123;() =&gt; setCount(count + 1)&#125;&gt;Increase&lt;/button&gt;
+        &lt;/div&gt;
+    );
+&#125;
+
+export default Counter;</code></pre>
+              </div>
+            </ul>
+          <ul>Footer Component (Footer.js)</ul>
+              <ul><div class="code-container">
+                <div class="code-label">jsx</div>
+                <pre><code class="language-jsx"
+>function Footer() &#123;
+return &lt;footer&gt;© 2025 My React App&lt;/footer&gt;;
+&#125;
+
+export default Footer;</code></pre>
+              </div>
+            </ul>
+            <ul id="project-steps">Step 3: Assemble Components in</ul>
+              <ul><div class="code-container">
+                <div class="code-label">jsx</div>
+                <pre><code class="language-jsx"
+>import Header from './components/Header';
+import Counter from './components/Counter';
+import Footer from './components/Footer';
+
+function App() &#123;
+    return (
+        &lt;div&gt;
+            &lt;Header /&gt;
+            &lt;Counter /&gt;
+            &lt;Footer /&gt;
+        &lt;/div&gt;
+    );
+&#125;
+
+export default App;</code></pre>
+              </div>
+            </ul>
+            <ul id="project-steps">Step 4: Run the App</ul>
+              <ul><div class="code-container">
+                <div class="code-label">bash</div>
+                <pre><code class="language-bash">npm start</code></pre>
+              </div>
+            </ul>
+        </article>
+      </section>
+      <section class="main-section" id="Conclusion">
+        <header>Conclusion</header>
+        <article>
+          <p>
+            React.js is a powerful library for building dynamic and efficient user interfaces. By understanding components, props, state, and hooks, you can create scalable and maintainable applications. Continue exploring advanced topics like context, reducers, and React Router to further enhance your React skills!
+          </p>
+        </article>
+      </section>
+      <section class="main-section" id="Reference">
+        <header>Reference</header>
+        <article>
+          <p>
+              All the documentation in this page is taken from
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started"
+                target="_blank"
+                >MDN</a
+              >
+          </p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
